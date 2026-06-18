@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recorramos México | Próximamente</title>
+<meta name="description" content="Recorramos México - Tu agencia de viajes y tours por todo México. Muy pronto en línea.">
+
+<!-- Open Graph para que se vea bien si se comparte el link -->
+<meta property="og:title" content="Recorramos México | Próximamente">
+<meta property="og:description" content="Tu próxima aventura por México está por comenzar.">
+<meta property="og:type" content="website">
+
+<style>
+  :root {
+    --naranja: #f07e1e;
+    --naranja-oscuro: #d9690d;
+    --blanco: #ffffff;
+    --texto-suave: rgba(255,255,255,0.85);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(160deg, var(--naranja) 0%, var(--naranja-oscuro) 100%);
+    color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Patrón decorativo de fondo sutil */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,255,255,0.06) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .contenedor {
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 600px;
+    width: 100%;
+    z-index: 1;
+    animation: aparecer 1s ease-out;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 32px;
+    display: block;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.2));
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--blanco);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 8px 22px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  p.subtitulo {
+    font-size: clamp(15px, 2.4vw, 18px);
+    color: var(--texto-suave);
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .linea-decorativa {
+    width: 70px;
+    height: 3px;
+    background: var(--blanco);
+    opacity: 0.6;
+    margin: 0 auto 36px;
+    border-radius: 4px;
+  }
+
+  /* Formulario de aviso (opcional, solo visual por ahora) */
+  .form-aviso {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 0 auto 28px;
+  }
+
+  @media (min-width: 480px) {
+    .form-aviso {
+      flex-direction: row;
+    }
+  }
+
+  .form-aviso input[type="email"] {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+    outline: none;
+    background: rgba(255,255,255,0.95);
+    color: #333;
+  }
+
+  .form-aviso button {
+    padding: 14px 26px;
+    border-radius: 8px;
+    border: none;
+    background: #ffffff;
+    color: var(--naranja-oscuro);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .form-aviso button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+
+  .contacto {
+    font-size: 14px;
+    color: var(--texto-suave);
+    margin-top: 8px;
+  }
+
+  .contacto a {
+    color: var(--blanco);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+  }
+
+  .redes {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 32px;
+  }
+
+  .redes a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blanco);
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.2s ease;
+  }
+
+  .redes a:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .mensaje-envio {
+    font-size: 14px;
+    color: var(--blanco);
+    margin-top: -10px;
+    margin-bottom: 20px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="contenedor">
+
+    <img src="logo.jpeg" alt="Recorramos México" class="logo">
+
+    <span class="badge">Próximamente</span>
+
+    <h1>Tu próxima aventura<br>por México está en camino</h1>
+
+    <div class="linea-decorativa"></div>
+
+    <p class="subtitulo">
+      Estamos preparando tours y experiencias únicas por todo el territorio mexicano.
+      Déjanos tu correo y sé de los primeros en enterarte cuando abramos.
+    </p>
+
+    <form class="form-aviso" onsubmit="manejarEnvio(event)">
+      <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" required>
+      <button type="submit">Avísame</button>
+    </form>
+
+    <p class="mensaje-envio" id="mensajeEnvio">¡Gracias! Te avisaremos en cuanto abramos.</p>
+
+    <p class="contacto">
+      ¿Tienes dudas? Escríbenos a
+      <a href="mailto:contacto@recorramosmexico.com.mx">contacto@recorramosmexico.com.mx</a>
+    </p>
+
+    <div class="redes">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">ig</a>
+      <a href="#" aria-label="TikTok">tk</a>
+    </div>
+
+    <footer>
+      © 2026 Recorramos México. Todos los derechos reservados.
+    </footer>
+
+  </div>
+
+  <script>
+    function manejarEnvio(e) {
+      e.preventDefault();
+      const form = document.querySelector('.form-aviso');
+      const mensaje = document.getElementById('mensajeEnvio');
+      form.style.display = 'none';
+      mensaje.style.display = 'block';
+      // Nota para Axel: aquí no hay backend conectado todavía.
+      // Cuando tengan Supabase o un endpoint de correo (FormSubmit, Brevo, etc.)
+      // listo, se reemplaza este script para guardar el correo de verdad.
+    }
+  </script>
+
+</body>
+</html>
